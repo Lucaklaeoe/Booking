@@ -8,6 +8,16 @@ const Container ={
   flexDirection: "column",
 }
 
+/**
+ * This component renders a page with a filter component and a list of available classrooms.
+ * The component takes no props and returns a JSX element.
+ * The component uses the useState hook to store the selected date in the component's state.
+ * The component also uses the useEffect hook to fetch the booking data from the server when the component mounts.
+ * The component renders a filter component and a list of available classrooms based on the selected date.
+ * The component also renders a button that will redirect to the /BookLokale route when clicked.
+ * The button is only rendered if a floor has been selected, otherwise a button with a message to select a floor is rendered.
+ * @returns {JSX.Element} - The rendered component.
+ */
 function LokaleFilter() {
   const [filterDate, setFilterDate] = useState(new Date());
 

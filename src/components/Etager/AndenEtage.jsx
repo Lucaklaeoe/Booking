@@ -2,10 +2,21 @@ import './AndenEtageStyle.css';
 import { useRouteContext } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
 
+/**
+ * Renders the second floor layout with interactive SVG elements.
+ * Utilizes the context to set booking information when specific areas
+ * are clicked, allowing users to initiate bookings for the "Anden Etage".
+ * Includes SVG graphics representing different rooms or zones, 
+ * each with an event handler to update booking information.
+ */
 function AndenEtage () {
 
   const context = useRouteContext({ from: "/" });
 
+  /**
+   * Handles the button click. Sets the booking information in the context to the selected etage, date, lokale, startTime, and endTime.
+   * @param {string} lokale - The name of the classroom.
+   */
   function handlebutton(lokale){
 
     const date = new Date()

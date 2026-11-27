@@ -27,14 +27,23 @@ const ownBookingListStyle = {
     borderBottomRightRadius: "px",
 }
 
+/**
+ * OwnBookingList component. This component displays a list of the logged-in user's bookings.
+ * 
+ * The component fetches the user's bookings from the server and renders an OwnBookingItem component for each booking.
+ * The OwnBookingItem component displays the booking details and allows the user to cancel the booking.
+ * The component also manages the state of the user's bookings and re-renders when the user cancels a booking.
+ * 
+ * @returns {JSX.Element} - The rendered OwnBookingList component.
+ */
 function OwnBookingList() {
     const [userBookingData, setUserBookingData] = useState([])
     const context = useRouteContext({ from: "/ownBooking" });
     const userId = context.userInfo.user.id
 
     const getUserBookings = async () => {
-        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eGt5cmxjcHBrcnN1YnZreXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5MjYzMzksImV4cCI6MjA0NzUwMjMzOX0.BUMwwqrzX0kdxKvVf7jd7p31BwDxDf0ZdilcfLh7WlA"
-        const response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?user_id=eq.${userId}`, {
+        const supabaseKey = "sb_publishable_kYK2uf6wOP-XB3g37DvCrw_XUrIWj6l"
+        const response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?user_id=eq.${userId}`, {
             headers: {
                 "apikey": supabaseKey,
                 "Authorization": `Bearer ${context.userInfo.session.access_token}`,   

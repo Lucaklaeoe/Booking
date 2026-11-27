@@ -1,6 +1,16 @@
 import { Button } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
 
+/**
+ * A component that renders a confirmation dialog for teachers after booking a classroom.
+ * The dialog shows the classroom name, date, start time, and end time of the booking.
+ * The dialog also shows a button to go to the user's own bookings.
+ * @param {string} lokale - The name of the classroom.
+ * @param {string} starttid - The start time of the booking.
+ * @param {string} sluttid - The end time of the booking.
+ * @param {string} date - The date of the booking.
+ * @returns {JSX.Element} - The rendered component.
+ */
 function confirmTeacher({lokale, starttid, sluttid, date}) {
 
     const confirmStyle={

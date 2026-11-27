@@ -28,6 +28,16 @@ const centerBackground={
         marginTop: "29px",
         color: "black",
     }
+/**
+ * Renders a confirmation dialog indicating that a booking has been canceled.
+ * Displays the start and end time of the canceled booking.
+ * Provides a button to return to the bookings page.
+ * 
+ * @param {function} onClose - Function to close the confirmation dialog.
+ * @param {string} starttid - The start time of the booking that was canceled.
+ * @param {string} sluttid - The end time of the booking that was canceled.
+ * @returns {JSX.Element} - The rendered confirmation dialog component.
+ */
 function confirmCancellation({ onClose, starttid, sluttid}) {
     // Props destructering.
     // dvs. vi går fra et Object, vi får ind som parameter,

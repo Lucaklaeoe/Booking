@@ -2,6 +2,20 @@ import './FjerdeEtageStyle.css'
 import { useRouteContext } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
 
+/**
+ * FjerdeEtage component. This component renders the fourth floor of the building as an SVG.
+ * The component uses the useRouteContext hook to access the context and set the booking
+ * information when a button is clicked.
+ * The component renders a Link component from @tanstack/react-router that links to the
+ * /BookLokale route when a button is clicked.
+ * The component renders a button for each room on the floor. When a button is clicked, the
+ * handlebutton function is called with the room number as an argument. The handlebutton
+ * function sets the booking information in the context with the room number, date and floor.
+ * The date is set to the current date when the button is clicked.
+ * The component renders the floor as an SVG with the room numbers and buttons.
+ * The component uses the cls-1, cls-2, cls-3, cls-4 and cls-6 CSS classes to style the SVG.
+ * The component uses the icon CSS class to style the icons in the SVG.
+ */
 function FjerdeEtage (){
 
   const context = useRouteContext({ from: "/" });

@@ -1,6 +1,17 @@
 import { Button } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
 
+/**
+ * A component that renders a confirmation dialog for bookings.
+ * The dialog displays the room name, date, and start and end times of the booking.
+ * It provides information on booking policies and potential overrides by teachers.
+ * Includes a button to navigate to the user's own bookings.
+ * @param {string} lokale - The name of the room.
+ * @param {string} starttid - The booking start time.
+ * @param {string} sluttid - The booking end time.
+ * @param {string} date - The date of the booking.
+ * @returns {JSX.Element} The rendered confirmation dialog component.
+ */
 function confirm({lokale, starttid, sluttid, date}) {
 
     const centerBackground={

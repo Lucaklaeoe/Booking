@@ -1,6 +1,14 @@
 import { CloseButton, useMantineTheme } from '@mantine/core';
 import { IoInformation } from "react-icons/io5";
 
+/**
+ * A popup that shows the meaning of the colors used in the booking system.
+ * It is shown when the user clicks on the information button in the booking
+ * table.
+ * @param {function} onClose - Function to call when the user clicks on the close
+ * button.
+ * @returns {JSX.Element} - The JSX element for the popup.
+ */
 function FarvePopup({onClose}) {
   const theme = useMantineTheme();
  

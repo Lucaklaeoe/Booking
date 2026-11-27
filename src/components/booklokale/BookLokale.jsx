@@ -4,6 +4,20 @@ import { useRouteContext } from '@tanstack/react-router';
 import BookLokaleItem from './BookLokaleItem.jsx';
 
 
+/**
+ * BookLokale component. This component is responsible for displaying available 
+ * rooms and their booking statuses for a selected date and floor. It fetches 
+ * booking data from the server and updates the state with available times for 
+ * each room. If a room is booked by a teacher, it is marked as 'teacher', 
+ * otherwise, it is marked as 'optaget'. If no bookings are found, all times 
+ * are marked as 'ledig'. The component also manages the active booking state 
+ * and renders BookLokaleItem components for each room.
+ * 
+ * @param {function} setStepper - Function to update the current step in a 
+ * multi-step process.
+ * 
+ * @returns {JSX.Element} - The rendered BookLokale component.
+ */
 function BookLokale({setStepper}) {
 
   const theme = useMantineTheme();
@@ -11,12 +25,21 @@ function BookLokale({setStepper}) {
   const [filteredLokale, setFilteredLokale] = useState([]);
   const [activeBooking, setActiveBooking] = useState(null);
 
+/**
+ * Function to get the status of bookings for a given date and floor.
+ * Returns an array of objects with the room number as key and an array of times as value.
+ * Each time object has the properties startTime, endTime and bookingStatus (ledig, optaget, teacher).
+ * If no bookings are found for the given date and floor, all times are returned as available (ledig).
+ * If a booking is found, the booking status is set to optaget or teacher depending on the booking.
+ * If a teacher booking is found, it is marked as teacher, otherwise it is marked as optaget.
+ * The function also sets the context state filteredLokale to the returned array.
+ */
   async function StatusOfBookings() {   
     
     var response = "";
-    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eGt5cmxjcHBrcnN1YnZreXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5MjYzMzksImV4cCI6MjA0NzUwMjMzOX0.BUMwwqrzX0kdxKvVf7jd7p31BwDxDf0ZdilcfLh7WlA"
+    const supabaseKey = "sb_publishable_kYK2uf6wOP-XB3g37DvCrw_XUrIWj6l"
     if(context.bookingInfo.lokale == undefined || context.bookingInfo.lokale == null || context.bookingInfo.lokale == ""){
-      response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?bookingDate=eq.${context.bookingInfo.date}&floor=eq.${context.bookingInfo.etage}`, {
+      response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?bookingDate=eq.${context.bookingInfo.date}&floor=eq.${context.bookingInfo.etage}`, {
           headers: {
             "apikey": supabaseKey,
             "Authorization": `Bearer ${context.userInfo.session.access_token}`,
@@ -26,7 +49,7 @@ function BookLokale({setStepper}) {
       })
     }
     else{
-      response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?bookingDate=eq.${context.bookingInfo.date}&floor=eq.${context.bookingInfo.etage}&roomNumber=eq.${context.bookingInfo.lokale}`, {
+      response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?bookingDate=eq.${context.bookingInfo.date}&floor=eq.${context.bookingInfo.etage}&roomNumber=eq.${context.bookingInfo.lokale}`, {
         headers: {
           "apikey": supabaseKey,
           "Authorization": `Bearer ${context.userInfo.session.access_token}`,

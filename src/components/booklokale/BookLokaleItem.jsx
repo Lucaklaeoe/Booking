@@ -18,6 +18,18 @@ const TiderStyle = {
   justifyContent: "space-between",
 }
 
+/**
+ * @description
+ * This component renders a single booking item for the user to select.
+ * It displays the available times for the selected room and allows the user to book a time slot.
+ * It also displays a button to book the room and a button to get more information about the colors used in the booking system.
+ * @param {function} setStepper - a function to set the stepper to the next step
+ * @param {string} lokale - the name of the room
+ * @param {array} times - an array of objects containing the start and end times of the available time slots
+ * @param {function} setActiveBooking - a function to set the active booking
+ * @param {object} activeBooking - the currently active booking
+ * @returns {JSX.Element} - a JSX element representing the booking item
+ */
 function BookLokaleItem({setStepper, lokale, times, setActiveBooking, activeBooking}) {
     const theme = useMantineTheme();
     const context = useRouteContext({ from: "/BookLokale" });
@@ -29,10 +41,22 @@ function BookLokaleItem({setStepper, lokale, times, setActiveBooking, activeBook
     const openPopup = () => {
         setIsPopupOpen(!isPopupOpen);
     };
+    /**
+     * Opens or closes the popup for teachers to confirm the booking details.
+     * @function
+     * @name openPopupTeacher
+     */
     const openPopupTeacher = () => {
         setIsPopupOpenTeacher(!isPopupOpenTeacher);
     };
 
+/**
+ * Attempts to add a booking for the selected time slot and room. 
+ * If the user is a teacher, it updates the existing booking with the teacher's details.
+ * If the selected start time is invalid, an alert prompts the user to choose a time.
+ * Sends a PATCH request if the selected user is a teacher, otherwise sends a POST request to create a new booking.
+ * Opens a popup if the booking is successful.
+ */
     async function addBooking() {   
         //undefined og null betyder næsten det samme, vi bruger begge for "sikkerhed"
         if(selectedInfo.startTime == undefined || selectedInfo.startTime == null || selectedInfo.startTime == ""){
@@ -40,9 +64,9 @@ function BookLokaleItem({setStepper, lokale, times, setActiveBooking, activeBook
             return;
         }
 
-        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eGt5cmxjcHBrcnN1YnZreXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5MjYzMzksImV4cCI6MjA0NzUwMjMzOX0.BUMwwqrzX0kdxKvVf7jd7p31BwDxDf0ZdilcfLh7WlA"
+        const supabaseKey = "sb_publishable_kYK2uf6wOP-XB3g37DvCrw_XUrIWj6l"
         if(selectedInfo.isTeacher){
-            const response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?roomNumber=eq.${selectedInfo.lokale}&bookingDate=eq.${context.bookingInfo.date}&startTime=eq.${selectedInfo.startTime}:00`, {
+            const response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?roomNumber=eq.${selectedInfo.lokale}&bookingDate=eq.${context.bookingInfo.date}&startTime=eq.${selectedInfo.startTime}:00`, {
                 method: "PATCH",
                 body: JSON.stringify({
                     email: context.userInfo.user.email,
@@ -64,7 +88,7 @@ function BookLokaleItem({setStepper, lokale, times, setActiveBooking, activeBook
                 return;
             }
         }
-        const response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings`, {
+        const response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings`, {
             method: "POST",
             body: JSON.stringify(
                 {
@@ -101,6 +125,12 @@ function BookLokaleItem({setStepper, lokale, times, setActiveBooking, activeBook
     }, [])
   
     const [isInfoPopupOpen, setIsInfoPopupOpen] = useState(false);
+
+    /**
+     * Toggles the isInfoPopupOpen state variable to open or close the "Information about colors" popup.
+     * @function
+     * @name changeInfoPopup
+     */
     const changeInfoPopup = () => {
         setIsInfoPopupOpen(!isInfoPopupOpen);
     };

@@ -12,11 +12,25 @@ const LokaleStyle = {
     marginBottom:"15px"
 }
 
+/**
+ * A component that renders a list of available classrooms for a given date and floor.
+ * The component is a list item with the room number, start and end times, and a button to book the room.
+ * The component also stores the selected classroom, start time, end time, floor, and date in the context when the button is clicked.
+ * @param {string} lokale - The name of the classroom.
+ * @param {string} startTime - The start time of the available time slot.
+ * @param {string} endTime - The end time of the available time slot.
+ * @param {string} etage - The floor of the classroom.
+ * @param {string} date - The date of the available time slot.
+ */
 function LedigeLokalerItem({lokale, startTime, endTime, etage, date}) {
 
   const context = useRouteContext({ from: "/" });
 
 
+  /**
+   * Handles the button click. The function is called when the button to book a room is clicked.
+   * The function stores the selected classroom, start time, end time, floor, and date in the context.
+   */
   function handleButtonClick() {
     context.setBookingInfo({lokale: lokale, startTime: startTime, endTime: endTime, etage: etage, date: date});
   }

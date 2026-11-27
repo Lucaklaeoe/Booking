@@ -23,6 +23,13 @@ const infoStyle = {
     display: "flex",
     alignItems: "center",
 }
+/**
+ * OwnBookingItem component. This component is responsible for displaying booking information for a given user.
+ * It takes in the booking id, date, room number, start time, end time, and a function to update the user's booking data.
+ * When the user clicks on the "Annuller booking" button, a popup appears with a confirm button to cancel the booking.
+ * If the user confirms the cancellation, the booking is removed from the user's booking data.
+ * The component also renders a Cancellation popup and a ConfirmCancellation popup.
+ */
 function OwnBookingItem({id, dato, lokale, starttid, sluttid, setUserBookingData}) {
 
     const [popupState, setPopupState] = useState(null);
@@ -31,6 +38,11 @@ function OwnBookingItem({id, dato, lokale, starttid, sluttid, setUserBookingData
     const openCancellationPopup = () => setPopupState("cancellation");
     const openConfirmCancellationPopup = () => setPopupState("confirm");
 
+/**
+ * Closes the confirm cancellation popup and updates the user's booking data.
+ * Removes the booking with the specified id from the user's booking data.
+ * Sets the popup state to null, effectively closing the popup.
+ */
     const closeConfirmCancellationPopup = () => {
         //filterer og gemmer alle id'er som ikke er ens med dens egen id
         setUserBookingData((prevBookings) => prevBookings.filter((booking) => booking.id !== id));

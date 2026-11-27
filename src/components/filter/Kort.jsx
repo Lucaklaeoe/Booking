@@ -5,6 +5,12 @@ import TredjeEtage from "./../Etager/TredjeEtage";
 import FjerdeEtage from "./../Etager/FjerdeEtage";
 import { Select } from '@mantine/core';
 
+/**
+ * Component that renders a select menu to choose a floor and a svg element that displays the floor plan
+ * The select menu is used to set the state of the selected floor, which is used to conditionally render the correct floor plan
+ * The component also renders a heading and a paragraph that explains how to use the component
+ * @returns {JSX.Element} - The rendered component
+ */
 function LokaleKort (){
     
     // State to track selected floor

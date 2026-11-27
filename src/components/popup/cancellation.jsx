@@ -27,19 +27,42 @@ const cancellationStyle={
 const buttonStyle = {
     color: "white",
 }
+/**
+ * Renders a cancellation dialog for the user to confirm cancellation of a booking.
+ * The dialog shows the start time and end time of the booking.
+ * The dialog also shows two buttons, one to confirm the cancellation and one to cancel the cancellation.
+ * If the user clicks on the "Ja" button, the booking is removed from the server and the user is redirected to the "ownBooking" route.
+ * If the user clicks on the "Nej" button, the dialog is closed.
+ * @param {function} onClose - Function to close the dialog.
+ * @param {function} onConfirm - Function to confirm the cancellation.
+ * @param {string} starttid - The start time of the booking.
+ * @param {string} sluttid - The end time of the booking.
+ * @param {number} id - The id of the booking.
+ * @returns {JSX.Element} - The rendered component.
+ */
 function cancellation({onClose, onConfirm, starttid, sluttid, id}) {
 
     const context = useRouteContext({ from: "/ownBooking" });
 
+/**
+ * Handles the button click event for confirming booking cancellation.
+ * Calls the removeBooking function to delete the booking with the specified id.
+ */
     function handleButton(){
         removeBooking(id)
         // onConfirm()
     }
 
+/**
+ * Deletes a booking with the specified id from the server.
+ * Makes a DELETE request to the server with the booking id.
+ * If the response is ok, logs a message and calls the onConfirm function.
+ * @param {number} id - The id of the booking to delete.
+ */
     async function removeBooking(id) {
         console.log (context)
-        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eGt5cmxjcHBrcnN1YnZreXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5MjYzMzksImV4cCI6MjA0NzUwMjMzOX0.BUMwwqrzX0kdxKvVf7jd7p31BwDxDf0ZdilcfLh7WlA"
-        const response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?id=eq.${id}`, {
+        const supabaseKey = "sb_publishable_kYK2uf6wOP-XB3g37DvCrw_XUrIWj6l"
+        const response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?id=eq.${id}`, {
             method: "DELETE",
             headers: {
                 "apikey": supabaseKey,

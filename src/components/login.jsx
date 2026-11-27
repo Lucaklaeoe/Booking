@@ -6,8 +6,8 @@ import { PasswordInput } from '@mantine/core';
 import { useRouteContext, Link, Navigate } from '@tanstack/react-router';
 import { useEffect } from "react";
 
-const supabaseUrl = "https://nyxkyrlcppkrsubvkytj.supabase.co"
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eGt5cmxjcHBrcnN1YnZreXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5MjYzMzksImV4cCI6MjA0NzUwMjMzOX0.BUMwwqrzX0kdxKvVf7jd7p31BwDxDf0ZdilcfLh7WlA"
+const supabaseUrl = "https://ddkauuedycswyzwsrvvv.supabase.co"
+const supabaseKey = "sb_publishable_kYK2uf6wOP-XB3g37DvCrw_XUrIWj6l"
 const supabase = createClient(supabaseUrl, supabaseKey)
 
 //style
@@ -22,15 +22,32 @@ const inputStyle = {
     color: "#364FC7"
 }
 
+/**
+ * Handles login to the application.
+ * When the user logs in, their information will be stored in the context.
+ * If the user already has a token, it will be used instead.
+ * If the user does not have a token, they will be redirected to the home page.
+ * @param {object} context The context of the application.
+ * @param {function} setGoToIndex A function to set the route to go to after login.
+ * @returns {JSX.Element} A form with a mail and password field, and a button to login.
+ */
 function Login() {
     //variabler
     const context = useRouteContext({ from: "/login" });
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-    const [emailError, setemailError] = useState('')
+    const [emailError, setemailError] = useState('hej')
     const [passwordError, setpasswordError] = useState('')
     const [goToIndex, setGoToIndex] = useState(false);
 
+    /**
+     * Handles the login process for a user.
+     * Tries to sign in the user. If the user does not exist, it will be created.
+     * Stores the user information in the context and localstorage.
+     * Sets the token time to 1 hour later.
+     * Deletes all old bookings from (not including) today.
+     * When finished, redirects to the home page.
+     */
     async function signUpNewUser() {
         //console.log("sending to supabase", email, password);
         const { data, error } = await supabase.auth.signInWithPassword(
@@ -44,7 +61,7 @@ function Login() {
             return
         }
 
-        const response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/userData?user_id=eq.${data.user.id}`, {
+        const response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/userData?user_id=eq.${data.user.id}`, {
             headers: {
                 "apikey": supabaseKey,
                 "Authorization": `Bearer ${data.session.access_token}`,
@@ -55,13 +72,13 @@ function Login() {
 
         //compine two objects
         const newdata = {userdata: userData[0]}
-        const compinedData = {...data, ...newdata}
+        const combinedData = {...data, ...newdata}
 
-        //save data in context
-        context.setUserInfo(compinedData)
+        //saves data in context
+        context.setUserInfo(combinedData)
 
-        //save token in localstorage
-        localStorage.setItem("token", JSON.stringify(compinedData))
+        //saves token in localstorage
+        localStorage.setItem("token", JSON.stringify(combinedData))
 
         //set token for an hour later
         //3600000 == 1 hour
@@ -71,7 +88,7 @@ function Login() {
         //delete all old bookings from (not including) today
         //converts date to yyyy-mm-dd
         const today = new Date().toISOString().split('T')[0]
-        await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?user_id=eq.${data.user.id}&bookingDate=lt.${today}`, {
+        await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?user_id=eq.${data.user.id}&bookingDate=lt.${today}`, {
             method: "DELETE",
             headers: {
                 "apikey": supabaseKey,
@@ -94,6 +111,10 @@ function Login() {
         setEmail(e.target.value)
         setemailError(null)
     }
+    /**
+     * Updates the password state and clears any existing password error
+     * @param {React.FormEvent<HTMLInputElement>} e
+     */
     function updatePassword(e){
         setPassword(e.target.value)
         setpasswordError(null)

@@ -19,17 +19,37 @@ const LokaleOversigtStyle = {
  
 }
   
+/**
+ * This component renders a list of available rooms and their available times for a given date.
+ * It fetches booking data from the server and updates the state with available times for each room.
+ * If a room is booked by a teacher, it is marked as 'teacher', otherwise, it is marked as 'optaget'.
+ * If no bookings are found, all times are marked as 'ledig'.
+ * The component also renders a list of available rooms with their available times.
+ * @param {array} lokaler - an array of objects containing the room number and floor.
+ * @param {array} times - an array of objects containing the start and end times of the available time slots.
+ * @param {string} date - the date for which the available rooms are to be rendered.
+ * @returns {JSX.Element} - the rendered component.
+ */
 function LedigeLokalerList({lokaler, times, date}) {
  
   const context = useRouteContext({ from: "/" });
   var lokaleAndTime = [];
   const [bookings, setBookings] = useState([]);
 
+
+/**
+ * Fetches booking data from the server and updates the state with available times for each room.
+ * If no bookings are found for the given date, all times are marked as 'ledig'.
+ * If a room is booked by a teacher, it is marked as 'teacher', otherwise, it is marked as 'optaget'.
+ * The function also sets the context state bookings to the returned array.
+ * @function
+ * @name getBookingsfortoday
+ */
   async function getBookingsfortoday() {
     var data = [];
     try{
-      const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eGt5cmxjcHBrcnN1YnZreXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5MjYzMzksImV4cCI6MjA0NzUwMjMzOX0.BUMwwqrzX0kdxKvVf7jd7p31BwDxDf0ZdilcfLh7WlA"
-      const response = await fetch(`https://nyxkyrlcppkrsubvkytj.supabase.co/rest/v1/currentBookings?bookingDate=eq.${date}`, {
+      const supabaseKey = "sb_publishable_kYK2uf6wOP-XB3g37DvCrw_XUrIWj6l"
+      const response = await fetch(`https://ddkauuedycswyzwsrvvv.supabase.co/rest/v1/currentBookings?bookingDate=eq.${date}`, {
           headers: {
               "apikey": supabaseKey,
               "Authorization": `Bearer ${context.userInfo.session.access_token}`,

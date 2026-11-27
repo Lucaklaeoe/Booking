@@ -3,6 +3,18 @@ import { useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import './lokaleBilledeStyle.css'
 
+/**
+ * A component that renders a list of images for a given lokale.
+ *
+ * If no images are found for the given lokale, a standard image is rendered.
+ *
+ * The component includes a next and previous button to navigate through the images.
+ *
+ * @param {string} lokale - The name of the lokale.
+ *
+ * @returns {JSX.Element} - The component.
+ */
+
 function LokaleBilleder({ lokale }) {
     const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -26,10 +38,22 @@ function LokaleBilleder({ lokale }) {
 
     const images = lokaleImages[lokale] || [];
 
+/**
+ * Advances to the next image in the lokale's image list.
+ *
+ * Increments the current index by one and wraps around to the start
+ * if it exceeds the length of the image list.
+ */
     const handleNext = () => {
         setCurrentIndex((currentIndex + 1) % images.length);
     };
 
+    /**
+     * Goes to the previous image in the lokale's image list.
+     *
+     * Decrements the current index by one and wraps around to the end
+     * if it is less than 0.
+     */
     const handlePrev = () => {
         setCurrentIndex((currentIndex - 1 + images.length) % images.length);
     };
